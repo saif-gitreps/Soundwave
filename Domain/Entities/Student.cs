@@ -9,11 +9,8 @@ namespace Domain.Entities
 {
     public class Student: BaseUserEntity
     {
-        public string RollNumber { get; set; } = string.Empty;
-        public string ClassId { get; set; } = string.Empty;
-        public string? SectionId { get; set; }
-        public string AcademicYear { get; set; } = string.Empty;
-        public string? GuardianId { get; set; }
-
+        public string AdmissionNumber { get; set; } = string.Empty;
+        public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
+        public ICollection<Guardian> Guardians { get; set; } = new List<Guardian>();
     }
 }

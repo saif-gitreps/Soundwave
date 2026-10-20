@@ -8,13 +8,12 @@ namespace Domain.Interfaces
 {
     public interface IAuditable
     {
-        string InstituteId { get; set; }
         DateTime CreatedAt { get; set; }
-        string CreatedBy { get; set; }
+        Guid? CreatedBy { get; set; }        // null = system
         DateTime? UpdatedAt { get; set; }
-        string? UpdatedBy { get; set; }
+        Guid? UpdatedBy { get; set; }
         DateTime? DeletedAt { get; set; }
-        string? DeletedBy { get; set; }
+        Guid? DeletedBy { get; set; }
         bool IsActive { get; set; }
     }
 }
