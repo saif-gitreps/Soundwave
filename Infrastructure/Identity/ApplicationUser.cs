@@ -14,6 +14,7 @@ namespace Infrastructure.Identity
         /// <summary>Null = platform-level account (e.g. Developer).</summary>
         public Guid? InstituteId { get; set; }
 
+        // stuffs from our IAdutiable, could not declare it in domain because it would violate the clean arch flow.
         public DateTime CreatedAt { get; set; }
         public Guid? CreatedBy { get; set; }
         public DateTime? UpdatedAt { get; set; }

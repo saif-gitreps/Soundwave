@@ -23,6 +23,7 @@ namespace Domain.Common
         public string? Email { get; set; }
         public string PhoneNumber { get; set; } = string.Empty;
         public string? EmergencyContactName { get; set; }
+        public string? EmergencyContactPhoneNumber { get; set; }
         public string? CardId { get; set; }
         public string? BiometricId { get; set; }
         public string? ProfilePictureUrl { get; set; }

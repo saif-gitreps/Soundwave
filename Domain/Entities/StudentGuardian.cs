@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    internal class StudentGuardian
+    public class StudentGuardian
     {
         public Guid StudentId { get; set; }
         public Student Student { get; set; } = null!;
