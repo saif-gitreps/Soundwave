@@ -8,7 +8,7 @@ namespace Domain.Interfaces
 {
     public interface IAuditable
     {
-        string SchoolId { get; set; }
+        string InstituteId { get; set; }
         DateTime CreatedAt { get; set; }
         string CreatedBy { get; set; }
         DateTime? UpdatedAt { get; set; }
