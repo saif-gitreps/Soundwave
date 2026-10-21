@@ -1,8 +1,72 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Soundwave";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Link your custom CSS here -->
+    <link rel="stylesheet" href="~/css/LandingHomePage/landingHomePage.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <h2>
+            Soundwave
+        </h2>
+
+        <navbar>
+            <navlink>
+                Home
+            </navlink>
+            <navlink>
+                About
+            </navlink>
+            <navlink>
+                Contact
+            </navlink>
+            <navlink>
+                <a href="@Url.Action("Login", "Account")">Try Now</a>
+            </navlink>
+        </navbar>
+    </header>
+    <main>
+        <section>
+            <!-- Banner and hero section -->
+        </section>
+
+        <section>
+            <!-- Why you might need to use Soundwave -->
+        </section>
+
+        <section>
+            <!-- Features of Soundwave -->
+        </section>
+
+        <section>
+            <!-- Testimonials -->
+        </section>
+
+        <section>
+            <!-- Call to action -->
+        
+        </section>
+
+        <section>
+            <!-- Our clients -->
+        </section>
+
+        <section>
+            <!-- frequently asked questions -->
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+
+
+
+

@@ -1,0 +1,15 @@
+﻿using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Infrastructure.Data.Configurations
+{
+    public class GuardianConfiguration : IEntityTypeConfiguration<Guardian>
+    {
+        public void Configure(EntityTypeBuilder<Guardian> builder)
+        {
+            builder.ToTable("Guardians");
+            builder.Property(x => x.Occupation).HasMaxLength(250);
+        }
+    }
+}
