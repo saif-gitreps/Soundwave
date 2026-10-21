@@ -13,6 +13,7 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
         builder.Property(x => x.Type).HasConversion<string>().HasMaxLength(30);
         builder.Property(x => x.BaseSalary).HasPrecision(18, 2);
         builder.Property(x => x.Allowances).HasPrecision(18, 2);
+        builder.Property(x => x.GrossSalary).HasPrecision(18, 2);
     }
 }
 
