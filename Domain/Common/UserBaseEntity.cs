@@ -1,13 +1,8 @@
 ﻿using Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Domain.Common
 {
-    public abstract class BaseUserEntity: TenantBaseEntity
+    public abstract class UserBaseEntity : TenantBaseEntity
     {
         public string FullName { get; set; } = string.Empty;
         public string CurrentAddress { get; set; } = string.Empty;

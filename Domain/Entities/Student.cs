@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Student: BaseUserEntity
+    public class Student: UserBaseEntity
     {
         public string AdmissionNumber { get; set; } = string.Empty;
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();

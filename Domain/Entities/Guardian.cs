@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Guardian: BaseUserEntity
+    public class Guardian: UserBaseEntity
     {
         public string? Occupation { get; set; }
 

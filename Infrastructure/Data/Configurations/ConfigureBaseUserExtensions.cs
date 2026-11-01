@@ -6,7 +6,7 @@ namespace Infrastructure.Data.Configurations
     public static class ConfigureBaseUserExtensions
     {
         // recap: we use static to call a method without object instantion. We need this to use it as extension method.
-        public static void ConfigureBaseUser<T>(this EntityTypeBuilder<T> builder) where T : BaseUserEntity
+        public static void ConfigureBaseUser<T>(this EntityTypeBuilder<T> builder) where T : UserBaseEntity
         {
             // Note: You see the above Where T? It means that this extension method can only be used for classes
             // that inherit from BaseUserEntity. So only employee, Student or guardian can use this extension method. 

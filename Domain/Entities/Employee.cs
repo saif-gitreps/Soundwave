@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Employee: BaseUserEntity
+    public class Employee: UserBaseEntity
     {
         public string EmployeeId { get; set; } = String.Empty;
         // this will be unique identifier for the employee,
