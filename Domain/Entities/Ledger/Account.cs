@@ -1,7 +1,7 @@
 ﻿using Domain.Common;
 using Domain.Enums;
 
-namespace Domain.Entities
+namespace Domain.Entities.Ledger
 {
     public class Account : LedgerBaseEntity
     {
@@ -10,8 +10,8 @@ namespace Domain.Entities
         public AccountType Type { get; set; }
         public Guid? ParentId { get; set; }
         public Account? Parent { get; set; }
-        public Boolean IsPostable { get; set; }
-        public Account(string code, string name, AccountType type, Guid? parentId = null, Boolean isPostable = true)
+        public bool IsPostable { get; set; }
+        public Account(string code, string name, AccountType type, Guid? parentId = null, bool isPostable = true)
         {
             if (string.IsNullOrWhiteSpace(code))
             {

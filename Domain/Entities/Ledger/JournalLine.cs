@@ -1,6 +1,6 @@
 ﻿using Domain.Common;
 
-namespace Domain.Entities
+namespace Domain.Entities.Ledger
 {
     public class JournalLine : LedgerBaseEntity
     {
@@ -13,26 +13,26 @@ namespace Domain.Entities
         public JournalLine(Guid instituteId, Guid? createdBy, Guid accountId, decimal debit, decimal credit)
         {
 
-            if (this.Debit < 0)
+            if (Debit < 0)
             {
-                throw new ArgumentException("Debit cannot be negative.", nameof(this.Debit));
+                throw new ArgumentException("Debit cannot be negative.", nameof(Debit));
             }
 
-            if (this.Credit < 0)
+            if (Credit < 0)
             {
-                throw new ArgumentException("Credit cannot be negative.", nameof(this.Credit));
+                throw new ArgumentException("Credit cannot be negative.", nameof(Credit));
             }
 
-            if (this.Debit > 0 && this.Credit > 0)
+            if (Debit > 0 && Credit > 0)
             {
                 throw new ArgumentException("Both Debit and Credit cannot be greater than zero at the same time.");
             }
 
-            this.AccountId = accountId;
-            this.Debit = debit;
-            this.Credit = credit;
-            this.InstituteId = instituteId;
-            this.CreatedBy = createdBy;
+            AccountId = accountId;
+            Debit = debit;
+            Credit = credit;
+            InstituteId = instituteId;
+            CreatedBy = createdBy;
         }
     }
 }
