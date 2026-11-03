@@ -6,11 +6,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Entities
+namespace Domain.Entities.Identity
 {
     public class Employee: UserBaseEntity
     {
-        public string EmployeeId { get; set; } = String.Empty;
+        public string EmployeeId { get; set; } = string.Empty;
         // this will be unique identifier for the employee,
         // separate from the base user entity's Id
         // just like the rollnumber in a school, this will be unique for each employee

@@ -1,6 +1,7 @@
 ﻿using Application.Common.Interfaces;
 using Domain.Common;
-using Domain.Entities;
+using Domain.Entities.Identity;
+using Domain.Entities.Institute;
 using Domain.Interfaces;
 using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
