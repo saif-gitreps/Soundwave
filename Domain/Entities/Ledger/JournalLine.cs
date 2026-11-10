@@ -7,7 +7,6 @@ namespace Domain.Entities.Ledger
         // here setter is set to private because we don't want to allow changing the account, debit, or credit after creation. If you need to change these values, you should create a new journal line instead.
         // Otherwise line.Debit = -50 still bypasses everything. 
         // private means that only the JournalLine class itself can change these properties, which is what we want.
-
         public Guid AccountId { get; private set; }
         public Account Account { get; private set; } = null!;
         public decimal Debit { get; private set; }
@@ -32,20 +31,25 @@ namespace Domain.Entities.Ledger
         internal JournalLine(Guid journalEntryId, Guid instituteId, Guid? createdBy, Guid accountId, decimal debit, decimal credit) : base(instituteId, createdBy)
         {
             if (journalEntryId == Guid.Empty)
-            {
                 throw new ArgumentException("JournalEntryId is required.", nameof(journalEntryId));
-            }
+
+            if (accountId == Guid.Empty)
+                throw new ArgumentException("AccountId is required.", nameof(accountId));
+
             JournalEntryId = journalEntryId;
 
-            if (debit < 0) throw new ArgumentException("Debit cannot be negative.", nameof(debit));
+            if (debit < 0)
+                throw new ArgumentException("Debit cannot be negative.", nameof(debit));
 
-            if (credit < 0) throw new ArgumentException("Credit cannot be negative.", nameof(credit));
+            if (credit < 0)
+                throw new ArgumentException("Credit cannot be negative.", nameof(credit));
 
-            if (debit > 0 && credit > 0) throw new ArgumentException("A journal line cannot have both debit and credit amounts greater than zero.");
+            if (debit > 0 && credit > 0)
+                throw new ArgumentException("A journal line cannot have both debit and credit amounts greater than zero.");
 
-            if (debit == 0 && credit == 0) throw new ArgumentException("A journal line must have either a debit or credit amount greater than zero.");
+            if (debit == 0 && credit == 0)
+                throw new ArgumentException("A journal line must have either a debit or credit amount greater than zero.");
 
-            AccountId = accountId;
             Debit = debit;
             Credit = credit;
         }

@@ -26,8 +26,9 @@
     }
 
     /*
-     *  Q: why do we even need to set constructors here, in my other entities i did not set these and it works perfectly line
-     *  Ans: Because your other entities and the ledger have different needs, and “it works” means different things for each.
+        Q: why do we even need to set constructors here, in my other entities i did not set these and it works perfectly line
+        Ans: 
+        Because your other entities and the ledger have different needs, and “it works” means different things for each.
 
         Why your other entities work fine without constructors
 
