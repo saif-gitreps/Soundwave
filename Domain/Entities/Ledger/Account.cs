@@ -21,6 +21,11 @@ namespace Domain.Entities.Ledger
             {
                 throw new ArgumentException("Name cannot be empty or null.", nameof(name));
             }
+            if (!IsAccountType(type))
+            {
+                throw new ArgumentOutOfRangeException(nameof(type), "Invalid Account Type");
+            }
+
 
             Code = code.Trim();
             Name = name.Trim();
@@ -29,5 +34,15 @@ namespace Domain.Entities.Ledger
             IsPostable = isPostable;
         }
         private Account() { }
+
+        public bool IsAccountType(AccountType Type)
+        {
+            if (!Enum.IsDefined(typeof(AccountType), Type))
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }

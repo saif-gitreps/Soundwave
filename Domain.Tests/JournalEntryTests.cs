@@ -83,13 +83,10 @@ namespace Domain.Tests
             // Act
             journalEntry.Post();
 
-            // Assert that the journal entry is posted
-            Assert.True(journalEntry.IsPosted);
-
             // Act & Assert
             Assert.Throws<InvalidOperationException>(() => journalEntry.Post());
 
-            Assert.False(journalEntry.IsPosted);
+            Assert.True(journalEntry.IsPosted);
         }
 
         [Fact]

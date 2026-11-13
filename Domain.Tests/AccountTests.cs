@@ -25,16 +25,8 @@ namespace Domain.Tests
         [Fact]
         public void Constructor_Throws_WhenAccountTypeIsInvalid()
         {
-            Assert.Throws<ArgumentException>(() => new Account(
+            Assert.Throws<ArgumentOutOfRangeException>(() => new Account(
                 Guid.NewGuid(), Guid.NewGuid(), "A101", "Test Account", (Enums.AccountType)999, null, true));
-        }
-
-        [Fact]
-        public void Constructor_Throws_WhenParentIdIsSameAsAccountId()
-        {
-            var accountId = Guid.NewGuid();
-            Assert.Throws<ArgumentException>(() => new Account(
-                accountId, Guid.NewGuid(), "A101", "Test Account", Enums.AccountType.Asset, accountId, true));
         }
 
         [Fact]

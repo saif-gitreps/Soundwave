@@ -32,12 +32,22 @@ namespace Domain.Entities.Ledger
 
         public void AddLine(Guid accountId, decimal debit, decimal credit)
         {
+            if (IsPosted)
+            {
+                throw new InvalidOperationException("Cannot add lines to a posted journal entry.");
+            }
+
             JournalLine journalLine = new JournalLine(Id, InstituteId, CreatedBy, accountId, debit, credit);
             _lines.Add(journalLine);
         }
 
         public void Post()
         {
+            if (IsPosted)
+            {
+                throw new InvalidOperationException("This journal entry has already been posted.");
+            }
+
             if (_lines.Count < 2)
             {
                 throw new InvalidOperationException("A journal entry must have at least two lines.");
@@ -49,11 +59,6 @@ namespace Domain.Entities.Ledger
             if (totalDebit != totalCredit)
             {
                 throw new InvalidOperationException("Total debits must equal total credits.");
-            }
-
-            if (IsPosted)
-            {
-                throw new InvalidOperationException("This journal entry has already been posted.");
             }
 
             IsPosted = true;
