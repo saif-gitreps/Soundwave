@@ -9,6 +9,7 @@ namespace Infrastructure.Data.Configurations
         public void Configure(EntityTypeBuilder<Guardian> builder)
         {
             builder.ToTable("Guardians");
+            builder.ConfigureBaseUser();
             builder.Property(x => x.Occupation).HasMaxLength(250);
         }
     }

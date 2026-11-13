@@ -5,12 +5,12 @@ namespace Domain.Entities.Ledger
 {
     public class Account : LedgerBaseEntity
     {
-        public string Code { get; set; } = string.Empty;
-        public string Name { get; set; } = string.Empty;
-        public AccountType Type { get; set; }
-        public Guid? ParentId { get; set; }
-        public Account? Parent { get; set; }
-        public bool IsPostable { get; set; }
+        public string Code { get; private set; } = string.Empty;
+        public string Name { get; private set; } = string.Empty;
+        public AccountType Type { get; private set; }
+        public Guid? ParentId { get; private set; }
+        public Account? Parent { get; private set; }
+        public bool IsPostable { get; private set; }
         public Account(Guid instituteId, Guid? createdBy, string code, string name, AccountType type, Guid? parentId = null, bool isPostable = true) : base(instituteId, createdBy)
         {
             if (string.IsNullOrWhiteSpace(code))

@@ -1,13 +1,8 @@
 ﻿using Domain.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Domain.Entities.Institute.Institute
+namespace Domain.Entities.Institute
 {
-    public class AcademicYear: TenantBaseEntity
+    public class AcademicYear : TenantBaseEntity
     {
         public string Name { get; set; } = string.Empty;
         public DateOnly StartDate { get; set; }

@@ -1,14 +1,9 @@
 ﻿using Domain.Common;
 using Domain.Entities.Identity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Domain.Entities.Institute.Institute
+namespace Domain.Entities.Institute
 {
-    public class Enrollment: TenantBaseEntity
+    public class Enrollment : TenantBaseEntity
     {
         public Guid StudentId { get; set; }
         public Student Student { get; set; } = null!;

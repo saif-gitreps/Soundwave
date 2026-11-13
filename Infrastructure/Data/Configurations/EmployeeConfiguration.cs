@@ -13,7 +13,9 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
         builder.Property(x => x.Type).HasConversion<string>().HasMaxLength(30);
         builder.Property(x => x.BaseSalary).HasPrecision(18, 2);
         builder.Property(x => x.Allowances).HasPrecision(18, 2);
-        builder.Property(x => x.GrossSalary).HasPrecision(18, 2);
+        builder.Ignore(x => x.GrossSalary);
+
+        builder.HasIndex(x => new { x.EmployeeId, x.InstituteId }).IsUnique();
     }
 }
 
