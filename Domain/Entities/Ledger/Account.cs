@@ -22,8 +22,8 @@ namespace Domain.Entities.Ledger
                 throw new ArgumentException("Name cannot be empty or null.", nameof(name));
             }
 
-            Code = code;
-            Name = name;
+            Code = code.Trim();
+            Name = name.Trim();
             Type = type;
             ParentId = parentId;
             IsPostable = isPostable;
