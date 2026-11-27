@@ -9,7 +9,7 @@ namespace Domain.Tests
         public void Constructor_Throws_WhenNumberIsNegative()
         {
             Assert.Throws<ArgumentException>(() =>
-                new JournalEntry(Guid.Empty, Guid.NewGuid(), -1, new DateOnly(2026, 11, 13), "Testing with Negative Number"));
+                new JournalEntry(Guid.NewGuid(), Guid.NewGuid(), -1, new DateOnly(2026, 11, 13), "Testing with Negative Number"));
         }
 
         [Fact]

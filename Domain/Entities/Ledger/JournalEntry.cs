@@ -1,5 +1,26 @@
 ﻿using Domain.Common;
 
+/*
+
+my notes:
+
+Think of Debit and Credit as two sides of an accounting entry.
+
+They aren't synonyms for increase and decrease.
+
+Their effects depend on the type of account.
+Account type	                 Debit	    Credit
+Assets (Cash, Bank)	             Increase	Decrease
+Expenses (Salary, Electricity)	 Increase	Decrease
+Liabilities (Loans, Payables)	 Decrease	Increase
+Income (Tuition fees)	         Decrease	Increase
+Equity (Owner's capital)	     Decrease	Increase
+
+For now, memorize just this:
+- Assets and Expenses increase with Debit.
+- Liabilities, Income and Equity increase with Credit.
+
+*/
 namespace Domain.Entities.Ledger
 {
     public class JournalEntry : LedgerBaseEntity
@@ -11,12 +32,14 @@ namespace Domain.Entities.Ledger
 
         // each journal entry must have at least one debit and one credit line,
         // and the total debits must equal the total credits
-
         private readonly List<JournalLine> _lines = new List<JournalLine>();
 
         // to absolutely ensure that the lines are not modifiable.
         public IReadOnlyCollection<JournalLine> Lines => _lines.AsReadOnly();
         public bool IsPosted { get; private set; } = false;
+
+        // this property is used to link a journal entry to its reversal entry, if it has been reversed.
+        public Guid? ReversesEntryId { get; private set; }
 
         public JournalEntry(Guid instituteId, Guid? createdBy, int number, DateOnly date, string? description = null) : base(instituteId, createdBy)
         {
@@ -62,6 +85,32 @@ namespace Domain.Entities.Ledger
             }
 
             IsPosted = true;
+        }
+
+        // Reversing is basc
+        public JournalEntry Reverse(Guid? createdBy, int number, DateOnly date, string? description = null)
+        {
+            // note: "reversed only once" and "not into a closed period" belong in the Application use case, not here.
+
+            if (!IsPosted)
+            {
+                throw new InvalidOperationException("Only posted journal entries can be reversed.");
+            }
+
+            description ??= $"Reversal of journal entry {Number} dated {Date:yyyy-MM-dd}";
+
+            JournalEntry reversedEntry = new JournalEntry(InstituteId, createdBy, number, date, description); ;
+
+            reversedEntry.ReversesEntryId = Id;
+
+            foreach (JournalLine line in _lines)
+            {
+                reversedEntry.AddLine(line.AccountId, line.Credit, line.Debit);
+            }
+
+            reversedEntry.Post();
+
+            return reversedEntry;
         }
     }
 }

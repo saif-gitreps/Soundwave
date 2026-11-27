@@ -50,6 +50,7 @@ namespace Domain.Entities.Ledger
             if (debit == 0 && credit == 0)
                 throw new ArgumentException("A journal line must have either a debit or credit amount greater than zero.");
 
+            AccountId = accountId;
             Debit = debit;
             Credit = credit;
         }
