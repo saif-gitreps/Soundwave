@@ -117,5 +117,106 @@ namespace Domain.Tests
 
             Assert.Throws<InvalidOperationException>(() => journalEntry.AddLine(Guid.NewGuid(), 100, 0));
         }
+
+        [Fact]
+        public void Reverse_Throws_WhenEntryIsNotPosted()
+        {
+            var journalEntry = Create();
+            // Act & Assert
+            Assert.Throws<InvalidOperationException>(() => journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal"));
+        }
+
+        [Fact]
+        public void Reverse_Shows_LinesWithReversedAmounts()
+        {
+            var journalEntry = Create();
+
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+
+            journalEntry.Post();
+
+            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
+
+            Assert.Equal(journalEntry.Lines.Count, reversedEntry.Lines.Count);
+            Assert.Equal(journalEntry.Lines.First().Debit, reversedEntry.Lines.First().Credit);
+            Assert.Equal(journalEntry.Lines.First().Credit, reversedEntry.Lines.First().Debit);
+
+            Assert.True(reversedEntry.IsPosted);
+        }
+
+        [Fact]
+        public void Reverse_SetsReversesEntryId()
+        {
+            var journalEntry = Create();
+
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+
+            journalEntry.Post();
+
+            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
+
+            Assert.Equal(journalEntry.Id, reversedEntry.ReversesEntryId);
+        }
+
+        [Fact]
+        public void Reverse_DoesNotChangeTheOriginalEntry()
+        {
+            // the reseverseId is null in the original
+
+            var journalEntry = Create();
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+            journalEntry.Post();
+            var journalEntryCopy = journalEntry;
+
+            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversed");
+
+            Assert.Null(journalEntry.ReversesEntryId);
+            Assert.Equal(journalEntryCopy, journalEntry);
+        }
+
+        [Fact]
+        public void Reverse_Throws_WhenJournalIsStillADraft()
+        {
+            var journalEntry = Create();
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+
+            Assert.Throws<InvalidOperationException>(() => journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversed"));
+        }
+
+        [Fact]
+        public void Reverse_EqualsReversedDebitAndOriginalCredit()
+        {
+            var journalEntry = Create();
+
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+
+            journalEntry.Post();
+
+            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
+
+            Assert.Equal(reversedEntry.Lines.First().Debit, journalEntry.Lines.First().Credit);
+            Assert.Equal(reversedEntry.Lines.First().Credit, journalEntry.Lines.First().Debit);
+        }
+
+        [Fact]
+        public void ReverseDescription_GetsDefaultTextIfDescriptionNull()
+        {
+            var journalEntry = Create();
+            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
+
+            journalEntry.Post();
+
+            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14));
+            var actualDescription = "Reversal of journal entry 2 dated 2026-11-14";
+
+            Assert.Equal(reversedEntry.Description, actualDescription);
+        }
+
     }
 }
