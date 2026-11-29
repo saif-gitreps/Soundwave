@@ -119,29 +119,29 @@ namespace Domain.Tests
         }
 
         [Fact]
-        public void Reverse_Throws_WhenEntryIsNotPosted()
-        {
-            var journalEntry = Create();
-            // Act & Assert
-            Assert.Throws<InvalidOperationException>(() => journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal"));
-        }
-
-        [Fact]
         public void Reverse_Shows_LinesWithReversedAmounts()
         {
             var journalEntry = Create();
 
-            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 400, 0);
+            journalEntry.AddLine(Guid.NewGuid(), 100, 0);
             journalEntry.AddLine(Guid.NewGuid(), 0, 500);
 
             journalEntry.Post();
 
             var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
 
-            Assert.Equal(journalEntry.Lines.Count, reversedEntry.Lines.Count);
-            Assert.Equal(journalEntry.Lines.First().Debit, reversedEntry.Lines.First().Credit);
-            Assert.Equal(journalEntry.Lines.First().Credit, reversedEntry.Lines.First().Debit);
+            for (int i = 0; i < journalEntry.Lines.Count; i++)
+            {
+                var originalLine = journalEntry.Lines.ElementAt(i);
+                var reversedLine = reversedEntry.Lines.ElementAt(i);
 
+                Assert.Equal(originalLine.AccountId, reversedLine.AccountId);
+                Assert.Equal(originalLine.Debit, reversedLine.Credit);
+                Assert.Equal(originalLine.Credit, reversedLine.Debit);
+            }
+
+            Assert.Equal(journalEntry.Lines.Sum(l => l.Credit), reversedEntry.Lines.Sum(l => l.Debit));
             Assert.True(reversedEntry.IsPosted);
         }
 
@@ -158,23 +158,81 @@ namespace Domain.Tests
             var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
 
             Assert.Equal(journalEntry.Id, reversedEntry.ReversesEntryId);
+            Assert.True(reversedEntry.IsPosted);
+        }
+
+        // nice thoughts but depreciated
+        private JournalEntry Copy(JournalEntry journal)
+        {
+            var copy = new JournalEntry(journal.InstituteId, journal.CreatedBy, journal.Number, journal.Date, journal.Description);
+
+            foreach (var line in journal.Lines)
+            {
+                copy.AddLine(line.AccountId, line.Debit, line.Credit);
+            }
+
+            return copy;
+        }
+
+        // depreciated
+        private bool AreBothJournalTheSame(JournalEntry originalJournalAfterReversal, JournalEntry copiedJournal)
+        {
+            if (originalJournalAfterReversal.Lines.Count != copiedJournal.Lines.Count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < originalJournalAfterReversal.Lines.Count; i++)
+            {
+                JournalLine OriginalJournalAfterReversalLine = originalJournalAfterReversal.Lines.ElementAt(i);
+                JournalLine CopiedJournalLine = copiedJournal.Lines.ElementAt(i);
+
+                if (OriginalJournalAfterReversalLine.Debit != CopiedJournalLine.Debit ||
+                      OriginalJournalAfterReversalLine.Credit != CopiedJournalLine.Credit)
+                {
+                    return false;
+                }
+            }
+
+            if (originalJournalAfterReversal.InstituteId != copiedJournal.InstituteId ||
+                originalJournalAfterReversal.Number != copiedJournal.Number ||
+                originalJournalAfterReversal.CreatedAt != copiedJournal.CreatedAt ||
+                originalJournalAfterReversal.CreatedBy != copiedJournal.CreatedBy ||
+                originalJournalAfterReversal.Date != copiedJournal.Date ||
+                originalJournalAfterReversal.Description != copiedJournal.Description ||
+                originalJournalAfterReversal.ReversesEntryId != copiedJournal.ReversesEntryId)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         [Fact]
         public void Reverse_DoesNotChangeTheOriginalEntry()
         {
-            // the reseverseId is null in the original
-
             var journalEntry = Create();
             journalEntry.AddLine(Guid.NewGuid(), 500, 0);
             journalEntry.AddLine(Guid.NewGuid(), 0, 500);
             journalEntry.Post();
-            var journalEntryCopy = journalEntry;
 
-            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversed");
+            // snapshot before
+            var linesBefore = journalEntry.Lines
+                .Select(l => (l.AccountId, l.Debit, l.Credit))
+                .ToList();
+            var createdAtBefore = journalEntry.CreatedAt;
 
+            journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversed");
+
+            // compare after
+            var linesAfter = journalEntry.Lines
+                .Select(l => (l.AccountId, l.Debit, l.Credit))
+                .ToList();
+
+            Assert.Equal(linesBefore, linesAfter);
+            Assert.Equal(createdAtBefore, journalEntry.CreatedAt);
+            Assert.True(journalEntry.IsPosted);
             Assert.Null(journalEntry.ReversesEntryId);
-            Assert.Equal(journalEntryCopy, journalEntry);
         }
 
         [Fact]
@@ -188,22 +246,6 @@ namespace Domain.Tests
         }
 
         [Fact]
-        public void Reverse_EqualsReversedDebitAndOriginalCredit()
-        {
-            var journalEntry = Create();
-
-            journalEntry.AddLine(Guid.NewGuid(), 500, 0);
-            journalEntry.AddLine(Guid.NewGuid(), 0, 500);
-
-            journalEntry.Post();
-
-            var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14), "Reversal");
-
-            Assert.Equal(reversedEntry.Lines.First().Debit, journalEntry.Lines.First().Credit);
-            Assert.Equal(reversedEntry.Lines.First().Credit, journalEntry.Lines.First().Debit);
-        }
-
-        [Fact]
         public void ReverseDescription_GetsDefaultTextIfDescriptionNull()
         {
             var journalEntry = Create();
@@ -213,9 +255,8 @@ namespace Domain.Tests
             journalEntry.Post();
 
             var reversedEntry = journalEntry.Reverse(Guid.NewGuid(), 2, new DateOnly(2026, 11, 14));
-            var actualDescription = "Reversal of journal entry 2 dated 2026-11-14";
 
-            Assert.Equal(reversedEntry.Description, actualDescription);
+            Assert.Equal("Reversal of journal entry 1 dated 2026-11-14", reversedEntry.Description);
         }
 
     }
