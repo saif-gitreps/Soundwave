@@ -5,10 +5,11 @@ namespace Domain.Tests.Common
 {
     public static class CreateJournalEntry
     {
-        public static JournalEntry Create(int number = 1, DateOnly date, String description = "Test Journal Entry")
+        public static JournalEntry Create(int number = 1, String description = "Test Journal Entry")
         {
             Guid instituteId = Guid.NewGuid();
             Guid userId = Guid.NewGuid();
+            DateOnly date = new DateOnly(2026, 11, 14);
 
             // Arrange
             return new JournalEntry
@@ -16,7 +17,7 @@ namespace Domain.Tests.Common
                 instituteId,
                 userId,
                 number,
-                date: new DateOnly(2026, 11, 14),
+                date: date,
                 description
             );
         }
