@@ -39,10 +39,10 @@ namespace Domain.Entities.Ledger
             ClosedBy = closedBy;
             ClosedAt = DateTime.UtcNow;
         }
-        public void Reopen()
-        {
-            // for later, it shall be permission based, only admin can reopen a closed period.
-        }
+        //public void Reopen()
+        //{
+        //    // for later, it shall be permission based, only admin can reopen a closed period.
+        //}
         public bool ContainsDate(DateOnly date)
         {
             return date >= StartDate && date <= EndDate;
