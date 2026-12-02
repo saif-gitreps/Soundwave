@@ -20,7 +20,7 @@ namespace Domain.Entities.Ledger
 
             if (endDate < startDate)
             {
-                throw new ArgumentException("End date cannot be earlier than start date.");
+                throw new ArgumentException("End date cannot be earlier than start date.", nameof(endDate));
             }
 
             Name = name.Trim();

@@ -10,23 +10,24 @@ namespace Domain.Tests
             DateOnly startDate = new DateOnly(2024, 1, 1);
             DateOnly endDate = new DateOnly(2024, 12, 31);
 
-            // see how i added a lil space, we also cover the trim test case and blank case with this manuever.
             AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period ", startDate, endDate);
 
-            Assert.NotNull(accountPeriod);
-            Assert.NotEqual(accountPeriod.Name, string.Empty);
-            Assert.Equal("Test Period ".Trim(), accountPeriod.Name);
+            Assert.Equal("Test Period", accountPeriod.Name);
             Assert.Equal(startDate, accountPeriod.StartDate);
             Assert.Equal(endDate, accountPeriod.EndDate);
+            Assert.False(accountPeriod.IsClosed);
         }
 
-        [Fact]
-        public void Constructor_Throws_WhenNameIsBlank()
+        [Theory]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData("   ")]
+        public void Constructor_Throws_WhenNameIsBlank(string name)
         {
             DateOnly startDate = new DateOnly(2024, 1, 1);
             DateOnly endDate = new DateOnly(2024, 12, 31);
             Assert.Throws<ArgumentException>(() =>
-                new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), " ", startDate, endDate));
+                new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), name, startDate, endDate));
         }
 
         [Fact]
@@ -46,7 +47,6 @@ namespace Domain.Tests
 
             AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", date, date);
 
-            Assert.NotNull(accountPeriod);
             Assert.Equal(date, accountPeriod.StartDate);
             Assert.Equal(date, accountPeriod.EndDate);
         }
@@ -54,48 +54,59 @@ namespace Domain.Tests
         [Fact]
         public void Close_Sets_IsClosed_And_ClosedBy_And_ClosedAt()
         {
-            DateOnly stateDate = new DateOnly(2026, 1, 1);
+            DateOnly startDate = new DateOnly(2026, 1, 1);
             DateOnly endDate = new DateOnly(2026, 12, 31);
 
-            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", stateDate, endDate);
+            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", startDate, endDate);
 
-            accountPeriod.Close(Guid.NewGuid());
+            var closer = Guid.NewGuid();
+            accountPeriod.Close(closer);
+            Assert.Equal(closer, accountPeriod.ClosedBy);
 
             Assert.True(accountPeriod.IsClosed);
             Assert.NotNull(accountPeriod.ClosedAt);
-            Assert.NotNull(accountPeriod.ClosedBy);
         }
 
         [Fact]
         public void Close_Throws_When_TriedToCloseMoreThanOnce()
         {
-            DateOnly stateDate = new DateOnly(2026, 1, 1);
+            DateOnly startDate = new DateOnly(2026, 1, 1);
             DateOnly endDate = new DateOnly(2026, 12, 31);
 
-            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", stateDate, endDate);
+            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", startDate, endDate);
 
-            accountPeriod.Close(Guid.NewGuid());
+            var closer = Guid.NewGuid();
+            accountPeriod.Close(closer);
 
             Assert.Throws<InvalidOperationException>(() => accountPeriod.Close(Guid.NewGuid()));
+            Assert.Equal(closer, accountPeriod.ClosedBy);
         }
 
-        [Fact]
-        public void ContainsDate_ReturnsTrue_WhenDateIsWithinPeriod()
+        [Theory]
+        [InlineData(2026, 1, 1)]    // start date
+        [InlineData(2026, 6, 15)]   // somewhere in between
+        [InlineData(2026, 12, 31)]  // end date
+        public void ContainsDate_ReturnsTrue_WhenDateIsInsidePeriod(int year, int month, int day)
         {
-            DateOnly stateDate = new DateOnly(2026, 1, 1);
+            DateOnly startDate = new DateOnly(2026, 1, 1);
             DateOnly endDate = new DateOnly(2026, 12, 31);
 
-            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", stateDate, endDate);
+            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", startDate, endDate);
 
-            DateOnly dateWithin = new DateOnly(2026, 6, 15);
-            DateOnly dateBefore = new DateOnly(2025, 12, 31);
-            DateOnly dateAfter = new DateOnly(2027, 1, 1);
+            Assert.True(accountPeriod.ContainsDate(new DateOnly(year, month, day)));
+        }
 
-            Assert.True(accountPeriod.ContainsDate(dateWithin));
-            Assert.True(accountPeriod.ContainsDate(stateDate)); // Date contain is equal to Start date
-            Assert.True(accountPeriod.ContainsDate(endDate)); // Date contain is equal to End date
-            Assert.False(accountPeriod.ContainsDate(dateBefore));
-            Assert.False(accountPeriod.ContainsDate(dateAfter));
+        [Theory]
+        [InlineData(2025, 12, 30)]    // date before start date
+        [InlineData(2027, 1, 1)]  // date after end date
+        public void ContainsDate_ReturnsFalse_WhenDateIsOutsidePeriod(int year, int month, int day)
+        {
+            DateOnly startDate = new DateOnly(2026, 1, 1);
+            DateOnly endDate = new DateOnly(2026, 12, 31);
+
+            AccountingPeriod accountPeriod = new AccountingPeriod(Guid.NewGuid(), Guid.NewGuid(), "Test Period", startDate, endDate);
+
+            Assert.False(accountPeriod.ContainsDate(new DateOnly(year, month, day)));
         }
     }
 }
