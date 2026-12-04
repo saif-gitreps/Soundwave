@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Infrastructure.Data.Configurations
+namespace Infrastructure.Data.Configurations.Institute
 {
     public class EnrollmentConfiguration : IEntityTypeConfiguration<Enrollment>
     {

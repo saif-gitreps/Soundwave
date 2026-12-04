@@ -50,6 +50,18 @@ namespace Domain.Entities.Ledger
             if (debit == 0 && credit == 0)
                 throw new ArgumentException("A journal line must have either a debit or credit amount greater than zero.");
 
+
+            // We reject debit or credit amounts with more than two decimal places. This is a common requirement in accounting systems to
+            // ensure that monetary values are represented accurately and consistently.
+
+            int debitDecimalPlaces = BitConverter.GetBytes(decimal.GetBits(debit)[3])[2];
+            int creditDecimalPlaces = BitConverter.GetBytes(decimal.GetBits(credit)[3])[2];
+
+            if (debitDecimalPlaces > 2 || creditDecimalPlaces > 2)
+            {
+                throw new ArgumentException("Debit and Credit amounts cannot have more than two decimal places.");
+            }
+
             AccountId = accountId;
             Debit = debit;
             Credit = credit;

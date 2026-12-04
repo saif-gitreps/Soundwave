@@ -9,6 +9,8 @@ namespace Domain.Tests
         [InlineData(0, -5)]   // negative credit
         [InlineData(5, 5)]    // both nonzero
         [InlineData(0, 0)]    // both zero
+        [InlineData(0, 5.002)] // credit with more than 2 decimal places
+        [InlineData(5.002, 0)] // debit with more than 2 decimal places
         public void AddLine_Throws_WhenAmountsAreInvalid(decimal debit, decimal credit)
         {
             var journalEntry = Create();

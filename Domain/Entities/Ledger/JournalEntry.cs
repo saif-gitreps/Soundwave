@@ -40,8 +40,10 @@ namespace Domain.Entities.Ledger
 
         // this property is used to link a journal entry to its reversal entry, if it has been reversed.
         public Guid? ReversesEntryId { get; private set; }
+        public Guid? AccountingPeriodId { get; private set; }
+        public AccountingPeriod? AccountingPeriod { get; private set; }
 
-        public JournalEntry(Guid instituteId, Guid? createdBy, int number, DateOnly date, string? description = null) : base(instituteId, createdBy)
+        public JournalEntry(Guid instituteId, Guid? createdBy, int number, DateOnly date, string? description = null, Guid? accountingPeriodId = null) : base(instituteId, createdBy)
         {
             if (number <= 0)
                 throw new ArgumentException("Number must be greater than zero.", nameof(number));
@@ -49,6 +51,7 @@ namespace Domain.Entities.Ledger
             Number = number;
             Date = date;
             Description = description;
+            AccountingPeriodId = accountingPeriodId;
         }
 
         private JournalEntry() { }
@@ -87,7 +90,6 @@ namespace Domain.Entities.Ledger
             IsPosted = true;
         }
 
-        // Reversing is basc
         public JournalEntry Reverse(Guid? createdBy, int number, DateOnly date, string? description = null)
         {
             // note: "reversed only once" and "not into a closed period" belong in the Application use case, not here.
@@ -99,7 +101,7 @@ namespace Domain.Entities.Ledger
 
             description ??= $"Reversal of journal entry {Number} dated {Date:yyyy-MM-dd}";
 
-            JournalEntry reversedEntry = new JournalEntry(InstituteId, createdBy, number, date, description); ;
+            JournalEntry reversedEntry = new JournalEntry(InstituteId, createdBy, number, date, description);
 
             reversedEntry.ReversesEntryId = Id;
 

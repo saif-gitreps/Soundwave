@@ -7,6 +7,6 @@ namespace Domain.Entities.Identity
     {
         public string AdmissionNumber { get; set; } = string.Empty;
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
-        public ICollection<Guardian> Guardians { get; set; } = new List<Guardian>();
+        public ICollection<StudentGuardian> StudentGuardians { get; set; } = new List<StudentGuardian>();
     }
 }

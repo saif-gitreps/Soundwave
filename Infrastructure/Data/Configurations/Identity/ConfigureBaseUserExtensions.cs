@@ -1,7 +1,7 @@
 ﻿using Domain.Common;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Infrastructure.Data.Configurations
+namespace Infrastructure.Data.Configurations.Identity
 {
     public static class ConfigureBaseUserExtensions
     {

@@ -1,12 +1,12 @@
-﻿using Domain.Entities.Institute;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using InstituteType = Domain.Entities.Institute.Institute;
 
-namespace Infrastructure.Data.Configurations
+namespace Infrastructure.Data.Configurations.Institute
 {
-    public class InstituteConfiguration : IEntityTypeConfiguration<Institute>
+    public class InstituteConfiguration : IEntityTypeConfiguration<InstituteType>
     {
-        public void Configure(EntityTypeBuilder<Institute> builder)
+        public void Configure(EntityTypeBuilder<InstituteType> builder)
         {
             builder.ToTable("Institutes");
             builder.Property(x => x.Name).HasMaxLength(200).IsRequired();

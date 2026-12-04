@@ -5,7 +5,7 @@ namespace Domain.Tests.Common
 {
     public static class CreateJournalEntry
     {
-        public static JournalEntry Create(int number = 1, String description = "Test Journal Entry")
+        public static JournalEntry Create(int number = 1, string description = "Test Journal Entry")
         {
             Guid instituteId = Guid.NewGuid();
             Guid userId = Guid.NewGuid();

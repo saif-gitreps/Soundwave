@@ -1,30 +1,32 @@
 ﻿using Application.Security;
-using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
 
-// Adds the institute_id claim to the signed-in user's cookie.
-internal class ApplicationUserClaimsPrincipalFactory
-    : UserClaimsPrincipalFactory<ApplicationUser, IdentityRole<Guid>>
+namespace Infrastructure.Identity
 {
-    public ApplicationUserClaimsPrincipalFactory(
-        UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole<Guid>> roleManager,
-        IOptions<IdentityOptions> options)
-        : base(userManager, roleManager, options)
+    // Adds the institute_id claim to the signed-in user's cookie.
+    internal class ApplicationUserClaimsPrincipalFactory
+        : UserClaimsPrincipalFactory<ApplicationUser, IdentityRole<Guid>>
     {
-    }
-
-    protected override async Task<ClaimsIdentity> GenerateClaimsAsync(ApplicationUser user)
-    {
-        var identity = await base.GenerateClaimsAsync(user);
-
-        if (user.InstituteId.HasValue)
+        public ApplicationUserClaimsPrincipalFactory(
+            UserManager<ApplicationUser> userManager,
+            RoleManager<IdentityRole<Guid>> roleManager,
+            IOptions<IdentityOptions> options)
+            : base(userManager, roleManager, options)
         {
-            identity.AddClaim(new Claim(ApplicationClaimTypes.InstituteId, user.InstituteId.Value.ToString()));
         }
 
-        return identity;
+        protected override async Task<ClaimsIdentity> GenerateClaimsAsync(ApplicationUser user)
+        {
+            var identity = await base.GenerateClaimsAsync(user);
+
+            if (user.InstituteId.HasValue)
+            {
+                identity.AddClaim(new Claim(ApplicationClaimTypes.InstituteId, user.InstituteId.Value.ToString()));
+            }
+
+            return identity;
+        }
     }
 }
